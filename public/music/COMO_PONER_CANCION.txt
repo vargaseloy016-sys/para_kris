@@ -1,0 +1,8 @@
+Coloca aquí tu archivo de canción favorita con el nombre:
+  cancion.mp3
+
+La aplicación la detectará automáticamente y la reproducirá con un fade-in suave
+cuando Kris abra la carta o active el botón de música.
+
+Si quieres cambiar el nombre del archivo o el título que aparece en pantalla,
+edita el archivo: src/data/personalize.js
