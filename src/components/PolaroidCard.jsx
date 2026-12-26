@@ -1,30 +1,26 @@
 import { useState } from "react";
-import { soundEngine } from "../utils/soundEngine";
 
 /**
- * Interactive vintage Polaroid card with washi tape, click-to-flip back note,
- * and graceful fallback if a custom photo isn't found.
+ * Interactive vintage Polaroid card with washi tape and click-to-flip back note.
  */
 export default function PolaroidCard({
   src,
   caption,
   backNote,
   tapeColor = "rose",
+  compact = false,
   className = "",
 }) {
   const [flipped, setFlipped] = useState(false);
   const [imgFailed, setImgFailed] = useState(false);
 
-  const handleToggle = () => {
-    soundEngine.playSparkle(flipped ? 1 : 3);
-    setFlipped((prev) => !prev);
-  };
-
   return (
     <button
       type="button"
-      className={`polaroid-card ${flipped ? "is-flipped" : ""} ${className}`}
-      onClick={handleToggle}
+      className={`polaroid-card ${compact ? "polaroid-card--compact" : ""} ${
+        flipped ? "is-flipped" : ""
+      } ${className}`}
+      onClick={() => setFlipped((prev) => !prev)}
       aria-label={
         flipped
           ? `Voltear foto: ${caption}`
@@ -32,7 +28,10 @@ export default function PolaroidCard({
       }
       data-no-burst="true"
     >
-      <span className={`polaroid-tape polaroid-tape--${tapeColor}`} aria-hidden="true" />
+      <span
+        className={`polaroid-tape polaroid-tape--${tapeColor}`}
+        aria-hidden="true"
+      />
 
       <div className="polaroid-inner">
         <div className="polaroid-face polaroid-front">
@@ -48,7 +47,7 @@ export default function PolaroidCard({
             ) : (
               <div className="polaroid-fallback" aria-hidden="true">
                 <span>✿</span>
-                <small>Un recuerdo nuestro</small>
+                <small>{caption}</small>
               </div>
             )}
           </div>
@@ -61,7 +60,7 @@ export default function PolaroidCard({
             ♡
           </span>
           <p className="polaroid-back-note">{backNote}</p>
-          <span className="polaroid-hint">volver a la foto ↻</span>
+          <span className="polaroid-hint">volver ↻</span>
         </div>
       </div>
     </button>

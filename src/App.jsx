@@ -1,43 +1,20 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import Welcome from "./components/Welcome";
 import Story from "./components/Story";
 import Moments from "./components/Moments";
 import Surprise from "./components/Surprise";
 import Final from "./components/Final";
 import AmbientLayer from "./components/AmbientLayer";
-import { soundEngine } from "./utils/soundEngine";
 import "./styles/global.css";
 
 function App() {
   const [screen, setScreen] = useState(0);
   const [maxReached, setMaxReached] = useState(0);
-  const [musicState, setMusicState] = useState(() => soundEngine.getState());
-  const [userMuted, setUserMuted] = useState(false);
-
-  useEffect(() => {
-    const unsubscribe = soundEngine.subscribe(setMusicState);
-    return () => {
-      unsubscribe();
-      soundEngine.stopMusic();
-    };
-  }, []);
 
   const goToScreen = (nextScreen) => {
-    soundEngine.playPaperFlip();
     setScreen(nextScreen);
     setMaxReached((prev) => Math.max(prev, nextScreen));
-  };
-
-  const handleToggleMusic = async () => {
-    const playing = await soundEngine.toggleMusic();
-    setUserMuted(!playing);
-  };
-
-  const handleEnvelopeOpen = () => {
-    soundEngine.playPaperFlip();
-    if (!userMuted && !soundEngine.isMusicPlaying) {
-      soundEngine.startMusic();
-    }
+    window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
   return (
@@ -46,16 +23,9 @@ function App() {
         screen={screen}
         maxReached={maxReached}
         onSelectScreen={goToScreen}
-        musicState={musicState}
-        onToggleMusic={handleToggleMusic}
       />
 
-      {screen === 0 && (
-        <Welcome
-          onOpenEnvelope={handleEnvelopeOpen}
-          onContinue={() => goToScreen(1)}
-        />
-      )}
+      {screen === 0 && <Welcome onContinue={() => goToScreen(1)} />}
 
       {screen === 1 && <Story onContinue={() => goToScreen(2)} />}
 
@@ -63,12 +33,7 @@ function App() {
 
       {screen === 3 && <Surprise onContinue={() => goToScreen(4)} />}
 
-      {screen === 4 && (
-        <Final
-          onReplay={() => goToScreen(0)}
-          onCelebrate={() => soundEngine.playCelebration()}
-        />
-      )}
+      {screen === 4 && <Final onReplay={() => goToScreen(0)} />}
     </div>
   );
 }

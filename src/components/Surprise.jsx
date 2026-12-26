@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
-import { soundEngine } from "../utils/soundEngine";
 
 const SURPRISE_WORDS = [
   {
@@ -38,47 +37,46 @@ export default function Surprise({ onContinue }) {
         wordsRef.current,
         {
           opacity: 0,
-          scale: 0.6,
-          y: 20,
+          scale: 0.65,
+          y: 18,
         },
         {
           opacity: 1,
           scale: 1,
           y: 0,
-          duration: 0.75,
-          stagger: 0.45,
+          duration: 0.7,
+          stagger: 0.35,
           ease: "back.out(1.7)",
         },
         "-=0.15"
       )
       .fromTo(
         messageRef.current,
-        { opacity: 0, y: 25 },
+        { opacity: 0, y: 22 },
         {
           opacity: 1,
           y: 0,
-          duration: 1.0,
+          duration: 0.95,
           ease: "power3.out",
         },
-        "+=0.25"
+        "+=0.2"
       )
       .fromTo(
         buttonRef.current,
         { opacity: 0, y: 15 },
-        { opacity: 1, y: 0, duration: 0.65 },
+        { opacity: 1, y: 0, duration: 0.6 },
         "-=0.2"
       );
 
-    // Gentle continuous floating motion for constellation words
     const floatTweens = wordsRef.current.map((el, i) => {
       if (!el) return null;
       return gsap.to(el, {
-        y: i % 2 === 0 ? -8 : 8,
+        y: i % 2 === 0 ? -7 : 7,
         duration: 2.8 + i * 0.45,
         repeat: -1,
         yoyo: true,
         ease: "sine.inOut",
-        delay: 1.2 + i * 0.25,
+        delay: 1.0 + i * 0.2,
       });
     });
 
@@ -89,7 +87,6 @@ export default function Surprise({ onContinue }) {
   }, []);
 
   const handleLightWord = (index) => {
-    soundEngine.playSparkle(index);
     setLitWords((prev) => ({ ...prev, [index]: !prev[index] }));
   };
 
@@ -97,9 +94,7 @@ export default function Surprise({ onContinue }) {
 
   return (
     <main className="paper-screen surprise-screen" ref={screenRef}>
-      <p className="paper-caption surprise-caption">
-        Y SI ALGO HE APRENDIDO...
-      </p>
+      <p className="paper-caption surprise-caption">Y SI ALGO HE APRENDIDO...</p>
 
       <div className="surprise-words">
         {SURPRISE_WORDS.map((item, index) => {
@@ -130,12 +125,12 @@ export default function Surprise({ onContinue }) {
         <span className="surprise-heart">♡</span>
 
         <h1>
-          A veces, las cosas más bonitas
+          A veces, las cosas más bonitas de la vida
           <br />
-          comienzan sin planearse...
+          llegan sin avisar...
         </h1>
 
-        <p>Y esta es una de esas sorpresas.</p>
+        <p>Y tú eres mi sorpresa favorita.</p>
 
         <div className="surprise-flower">✿</div>
 

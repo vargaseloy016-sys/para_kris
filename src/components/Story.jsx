@@ -3,7 +3,6 @@ import gsap from "gsap";
 import PolaroidCard from "./PolaroidCard";
 import { PERSONALIZE } from "../data/personalize";
 import { usePaperTilt } from "../hooks/usePaperTilt";
-import { soundEngine } from "../utils/soundEngine";
 
 export default function Story({ onContinue }) {
   const noteRef = useRef(null);
@@ -21,43 +20,43 @@ export default function Story({ onContinue }) {
     animation
       .fromTo(
         noteRef.current,
-        { opacity: 0, y: 45, rotation: 4 },
+        { opacity: 0, y: 40, rotation: 3 },
         {
           opacity: 1,
           y: 0,
-          rotation: 2,
-          duration: 1.05,
+          rotation: 1.5,
+          duration: 1.0,
           ease: "power3.out",
         }
       )
       .fromTo(
         stickerRef.current,
-        { opacity: 0, scale: 0.7, rotation: -12 },
+        { opacity: 0, scale: 0.75, rotation: -10 },
         {
           opacity: 1,
           scale: 1,
-          rotation: -6,
-          duration: 0.7,
+          rotation: -4,
+          duration: 0.65,
           ease: "back.out(1.7)",
-        },
-        "-=0.5"
-      )
-      .fromTo(
-        polaroidRef.current,
-        { opacity: 0, x: 35, rotation: 9 },
-        {
-          opacity: 1,
-          x: 0,
-          rotation: 5,
-          duration: 0.85,
-          ease: "back.out(1.4)",
         },
         "-=0.45"
       )
       .fromTo(
+        polaroidRef.current,
+        { opacity: 0, y: 24, rotation: 8 },
+        {
+          opacity: 1,
+          y: 0,
+          rotation: 4,
+          duration: 0.8,
+          ease: "back.out(1.4)",
+        },
+        "-=0.4"
+      )
+      .fromTo(
         buttonRef.current,
         { opacity: 0, y: 15 },
-        { opacity: 1, y: 0, duration: 0.65 },
+        { opacity: 1, y: 0, duration: 0.6 },
         "-=0.25"
       );
 
@@ -66,17 +65,12 @@ export default function Story({ onContinue }) {
       gsap.fromTo(
         pathRef.current,
         { strokeDasharray: length, strokeDashoffset: length },
-        { strokeDashoffset: 0, duration: 1.4, delay: 0.55, ease: "power2.out" }
+        { strokeDashoffset: 0, duration: 1.4, delay: 0.5, ease: "power2.out" }
       );
     }
 
     return () => animation.kill();
   }, []);
-
-  const handleStickerClick = () => {
-    soundEngine.playSparkle(stickerFlipped ? 0 : 1);
-    setStickerFlipped((prev) => !prev);
-  };
 
   return (
     <main className="paper-screen story-paper-screen">
@@ -88,7 +82,7 @@ export default function Story({ onContinue }) {
           stickerFlipped ? "is-flipped" : ""
         }`}
         ref={stickerRef}
-        onClick={handleStickerClick}
+        onClick={() => setStickerFlipped((prev) => !prev)}
         title="Toca esta notita"
       >
         <span>{stickerFlipped ? "♡" : "✿"}</span>
@@ -115,16 +109,15 @@ export default function Story({ onContinue }) {
           <h1>Quién lo diría...</h1>
 
           <p className="story-text">
-            Lo curioso es que ya nos conocíamos desde hacía tiempo,
-            pero casi no hablábamos.
+            Lo curioso es que ya nos conocíamos desde hacía tiempo, aunque
+            nuestros caminos apenas se cruzaban.
           </p>
 
           <p className="story-text story-text-second">
-            Quién diría que las cosas cambiarían de una manera
-            tan inesperada.
+            Quién diría que, sin darnos cuenta, todo empezaría a cambiar de la
+            manera más bonita e inesperada.
           </p>
 
-          {/* Mini hand-drawn timeline doodle */}
           <div className="story-doodle-timeline" aria-hidden="true">
             <span className="timeline-tag">Antes</span>
             <svg viewBox="0 0 140 24" className="timeline-svg">

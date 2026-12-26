@@ -13,13 +13,7 @@ const FLOATING_MOTES = [
 
 const SPARKLE_SYMBOLS = ["♡", "✧", "✿", "✦"];
 
-export default function AmbientLayer({
-  screen,
-  maxReached,
-  onSelectScreen,
-  musicState,
-  onToggleMusic,
-}) {
+export default function AmbientLayer({ screen, maxReached, onSelectScreen }) {
   const [bursts, setBursts] = useState([]);
   const isLightTheme = screen === 2;
 
@@ -32,7 +26,7 @@ export default function AmbientLayer({
         SPARKLE_SYMBOLS[Math.floor(Math.random() * SPARKLE_SYMBOLS.length)];
 
       setBursts((prev) => [
-        ...prev.slice(-12),
+        ...prev.slice(-10),
         {
           id,
           x: event.clientX,
@@ -43,7 +37,7 @@ export default function AmbientLayer({
 
       window.setTimeout(() => {
         setBursts((prev) => prev.filter((item) => item.id !== id));
-      }, 950);
+      }, 900);
     };
 
     window.addEventListener("pointerdown", handlePointerDown);
@@ -53,7 +47,7 @@ export default function AmbientLayer({
   const chapters = [
     { index: 0, label: "Inicio" },
     { index: 1, label: "El comienzo" },
-    { index: 2, label: "Momentos" },
+    { index: 2, label: "Nosotros" },
     { index: 3, label: "Sorpresa" },
     { index: 4, label: "Para ti" },
   ];
@@ -93,34 +87,6 @@ export default function AmbientLayer({
           </span>
         ))}
       </div>
-
-      {/* Sound toggle pill */}
-      <button
-        type="button"
-        className={`ambient-audio-btn ${isLightTheme ? "is-light" : ""} ${
-          musicState.isPlaying ? "is-active" : ""
-        }`}
-        onClick={onToggleMusic}
-        aria-label={
-          musicState.isPlaying
-            ? "Pausar canción o melodía"
-            : "Reproducir canción o melodía"
-        }
-        title={
-          musicState.isPlaying
-            ? `Sonando: ${musicState.title}`
-            : "Escuchar música de fondo"
-        }
-      >
-        <span className="audio-eq" aria-hidden="true">
-          <i />
-          <i />
-          <i />
-        </span>
-        <span className="audio-label">
-          {musicState.isPlaying ? musicState.title : "Música"}
-        </span>
-      </button>
 
       {/* Chapter progress trail */}
       <nav

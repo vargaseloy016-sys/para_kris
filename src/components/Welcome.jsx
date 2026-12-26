@@ -1,9 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { usePaperTilt } from "../hooks/usePaperTilt";
-import { soundEngine } from "../utils/soundEngine";
 
-export default function Welcome({ onContinue, onOpenEnvelope }) {
+export default function Welcome({ onContinue }) {
   const [opened, setOpened] = useState(false);
   const [noteFlipped, setNoteFlipped] = useState(false);
 
@@ -16,7 +15,6 @@ export default function Welcome({ onContinue, onOpenEnvelope }) {
 
   const { tiltStyle, tiltHandlers } = usePaperTilt(3.5);
 
-  // Intro animation for the sealed envelope
   useEffect(() => {
     if (opened) return;
     const tl = gsap.timeline();
@@ -28,14 +26,13 @@ export default function Welcome({ onContinue, onOpenEnvelope }) {
         y: 0,
         scale: 1,
         rotation: -1.5,
-        duration: 1.05,
+        duration: 1.0,
         ease: "power3.out",
       }
     );
     return () => tl.kill();
   }, [opened]);
 
-  // Letter entrance animation after breaking the seal
   useEffect(() => {
     if (!opened) return;
     const animation = gsap.timeline();
@@ -43,27 +40,27 @@ export default function Welcome({ onContinue, onOpenEnvelope }) {
     animation
       .fromTo(
         noteRef.current,
-        { opacity: 0, y: 55, rotation: -5, scale: 0.95 },
+        { opacity: 0, y: 50, rotation: -5, scale: 0.95 },
         {
           opacity: 1,
           y: 0,
-          rotation: -2,
+          rotation: -1.5,
           scale: 1,
-          duration: 1.15,
+          duration: 1.05,
           ease: "power3.out",
         }
       )
       .fromTo(
         buttonRef.current,
         { opacity: 0, y: 15 },
-        { opacity: 1, y: 0, duration: 0.65 },
-        "-=0.35"
+        { opacity: 1, y: 0, duration: 0.6 },
+        "-=0.3"
       )
       .fromTo(
         floatingRef.current,
-        { opacity: 0, y: 20, rotation: 9 },
-        { opacity: 1, y: 0, rotation: 5, duration: 0.75, ease: "back.out(1.5)" },
-        "-=0.3"
+        { opacity: 0, y: 18, rotation: 8 },
+        { opacity: 1, y: 0, rotation: 4, duration: 0.7, ease: "back.out(1.5)" },
+        "-=0.25"
       );
 
     return () => animation.kill();
@@ -71,7 +68,6 @@ export default function Welcome({ onContinue, onOpenEnvelope }) {
 
   const handleOpen = () => {
     if (opened) return;
-    onOpenEnvelope?.();
 
     const tl = gsap.timeline({
       onComplete: () => setOpened(true),
@@ -80,34 +76,29 @@ export default function Welcome({ onContinue, onOpenEnvelope }) {
     tl.to(sealRef.current, {
       scale: 1.25,
       opacity: 0,
-      duration: 0.35,
+      duration: 0.32,
       ease: "back.in(1.7)",
     })
       .to(
         flapRef.current,
         {
           rotateX: 180,
-          duration: 0.55,
+          duration: 0.5,
           ease: "power2.inOut",
         },
-        "-=0.15"
+        "-=0.12"
       )
       .to(
         envelopeRef.current,
         {
-          y: 35,
+          y: 30,
           opacity: 0,
           scale: 0.96,
-          duration: 0.45,
+          duration: 0.4,
           ease: "power2.in",
         },
-        "-=0.15"
+        "-=0.12"
       );
-  };
-
-  const handleToggleFloatingNote = () => {
-    soundEngine.playSparkle(noteFlipped ? 0 : 2);
-    setNoteFlipped((prev) => !prev);
   };
 
   return (
@@ -140,8 +131,8 @@ export default function Welcome({ onContinue, onOpenEnvelope }) {
             <div className="envelope-pocket" aria-hidden="true" />
 
             <div className="envelope-front-text">
-              <span className="envelope-to">PARA</span>
-              <strong>Kris ♡</strong>
+              <span className="envelope-to">SOBRE SELLADO</span>
+              <strong>Ábreme ♡</strong>
             </div>
 
             <div className="wax-seal" ref={sealRef}>
@@ -163,14 +154,14 @@ export default function Welcome({ onContinue, onOpenEnvelope }) {
 
             <span className="note-heart">♡</span>
 
-            <p className="note-small">HOLA, KRIS...</p>
+            <p className="note-small">00 — UN DETALLE</p>
 
             <h1>Hola, Kris...</h1>
 
             <p className="note-message">
-              Hoy quería preparar
+              Hoy quise preparar algo distinto,
               <br />
-              algo diferente para ti.
+              hecho con calma y pensando en ti.
             </p>
 
             <div className="note-divider">
@@ -194,7 +185,7 @@ export default function Welcome({ onContinue, onOpenEnvelope }) {
             className={`floating-note floating-note--interactive ${
               noteFlipped ? "is-revealed" : ""
             }`}
-            onClick={handleToggleFloatingNote}
+            onClick={() => setNoteFlipped((prev) => !prev)}
             title="Toca esta notita"
           >
             {!noteFlipped ? (
